@@ -53,7 +53,7 @@
         <span class="ndc-tag ndc-tag--before" style="margin-bottom:10px">Before</span>
         <img src="images/0cce94a4330ec742fee1cf0876326bfd.jpg" alt="Dated brick and vinyl exterior before renovation" style="width:100%;height:clamp(320px,42vw,560px);object-fit:cover;border-radius:4px;display:block;margin-top:10px">
       </div>
-      <div data-ndc-after style="transition:opacity .4s ease, transform .4s ease">
+      <div>
         <span class="ndc-tag ndc-tag--after" style="margin-bottom:10px">After</span>
         <img src="images/4362e330c2a5f627c761c3e87163ec89.jpg" alt="Fully re-sided modern gray exterior after renovation" style="width:100%;height:clamp(320px,42vw,560px);object-fit:cover;border-radius:4px;display:block;margin-top:10px">
       </div>
@@ -64,7 +64,7 @@
         <span class="ndc-tag ndc-tag--before" style="margin-bottom:10px">Before</span>
         <img src="images/7cccf1b3aae7748bc36c9637161ea58e.jpg" alt="Bare deck framing under construction" style="width:100%;height:clamp(320px,42vw,560px);object-fit:cover;border-radius:4px;display:block;margin-top:10px">
       </div>
-      <div data-ndc-after style="transition:opacity .4s ease, transform .4s ease">
+      <div>
         <span class="ndc-tag ndc-tag--after" style="margin-bottom:10px">After</span>
         <img src="images/a1ac200fc4dbbedb12e83a70f38e50ea.jpg" alt="Finished stained deck with sliding glass doors to the kitchen" style="width:100%;height:clamp(320px,42vw,560px);object-fit:cover;border-radius:4px;display:block;margin-top:10px">
       </div>
@@ -100,25 +100,6 @@
 </div>
 <script>
 (function() {
-  var afterEls = document.querySelectorAll('[data-ndc-after]');
-  function updateFade() {
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    var fadeStart = vh * 0.95;
-    var fadeEnd = vh * 0.45;
-    afterEls.forEach(function(el) {
-      var rect = el.getBoundingClientRect();
-      var t;
-      if (rect.bottom >= fadeStart) { t = 1; }
-      else if (rect.bottom <= fadeEnd) { t = 0; }
-      else { t = (rect.bottom - fadeEnd) / (fadeStart - fadeEnd); }
-      el.style.opacity = t;
-      el.style.transform = 'translateY(' + ((1 - t) * -16) + 'px)';
-    });
-  }
-  window.addEventListener('scroll', updateFade, {passive: true});
-  window.addEventListener('resize', updateFade);
-  updateFade();
-
   var rows = document.querySelectorAll('[data-ndc-scroll]');
   rows.forEach(function(row) {
     var wrap = row.closest('.ndc-scroll-wrap');
