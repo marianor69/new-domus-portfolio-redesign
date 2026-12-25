@@ -13,6 +13,12 @@
   .ndc-tag{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;padding:5px 10px;border-radius:2px}
   .ndc-tag--before{background:#efe9e2;color:#6b6a63}
   .ndc-tag--after{background:#b4583a;color:#ffffff}
+  .ndc-scroll-row{scrollbar-width:none}
+  .ndc-scroll-row::-webkit-scrollbar{display:none}
+  .ndc-scroll-fade{position:absolute;top:0;right:0;bottom:8px;width:88px;background:linear-gradient(to right, rgba(247,245,241,0), #f7f5f1 70%);pointer-events:none;opacity:0;transition:opacity .25s ease}
+  .ndc-scroll-arrow{position:absolute;top:50%;right:24px;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(35,35,32,0.75);color:#ffffff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px;line-height:1;box-shadow:0 4px 14px rgba(35,35,32,0.28);transition:opacity .25s ease,background .2s ease;opacity:0;z-index:2}
+  .ndc-scroll-arrow:hover{background:#b4583a}
+  .ndc-scroll-arrow.is-visible{opacity:1}
 </style>
 </head>
 <body>
@@ -46,7 +52,7 @@
         <span class="ndc-tag ndc-tag--before" style="margin-bottom:10px">Before</span>
         <img src="images/0fc14ee782e8e1d471dc88a049448e20.jpg" alt="Before renovation in Durham, NC" style="width:100%;height:320px;object-fit:cover;border-radius:4px;display:block;margin-top:10px">
       </div>
-      <div>
+      <div data-ndc-after style="transition:opacity .4s ease, transform .4s ease">
         <span class="ndc-tag ndc-tag--after" style="margin-bottom:10px">After</span>
         <img src="images/5a248398c74eb02465bab10f3407fd2f.jpg" alt="After renovation in Durham, NC" style="width:100%;height:320px;object-fit:cover;border-radius:4px;display:block;margin-top:10px">
       </div>
@@ -56,21 +62,26 @@
   <section style="max-width:1200px;margin:0 auto;padding:clamp(24px,4vw,32px) 0 clamp(40px,5vw,56px);border-top:1px solid #e4e0d8">
     <h2 style="margin:0 0 8px;padding:0 clamp(24px,5vw,56px);font-family:'Fraunces',serif;font-weight:600;font-size:clamp(20px,2.4vw,26px)">More Before Photos</h2>
     <p style="margin:0 0 20px;padding:0 clamp(24px,5vw,56px);font-size:14px;color:#6b6a63;max-width:640px">A closer look at where it started.</p>
-    <div style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(24px,5vw,56px) 8px">
-      <div style="flex:0 0 auto;scroll-snap-align:start;width:300px">
+    <div class="ndc-scroll-wrap" style="position:relative">
+      <div class="ndc-scroll-row" data-ndc-scroll style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:0 clamp(24px,5vw,56px) 8px">
+        <div style="flex:0 0 auto;scroll-snap-align:start;width:300px">
         <img src="images/ec1dc618d835ddeaf5158c664447cd5f.jpg" alt="Before photo" style="width:300px;height:220px;object-fit:cover;border-radius:4px;display:block">
       </div>
       <div style="flex:0 0 auto;scroll-snap-align:start;width:300px">
         <img src="images/3fcc31cb05baaa4260a41908e9e61b51.jpg" alt="Before photo" style="width:300px;height:220px;object-fit:cover;border-radius:4px;display:block">
       </div>
+      </div>
+      <div class="ndc-scroll-fade" aria-hidden="true"></div>
+      <button class="ndc-scroll-arrow" type="button" data-ndc-arrow aria-label="Scroll right for more photos">&#8250;</button>
     </div>
   </section>
 
   <section style="max-width:1200px;margin:0 auto;padding:clamp(24px,4vw,32px) 0 clamp(40px,5vw,56px);border-top:1px solid #e4e0d8">
     <h2 style="margin:0 0 8px;padding:0 clamp(24px,5vw,56px);font-family:'Fraunces',serif;font-weight:600;font-size:clamp(20px,2.4vw,26px)">More of the Finished Home</h2>
     <p style="margin:0 0 20px;padding:0 clamp(24px,5vw,56px);font-size:14px;color:#6b6a63;max-width:640px">Scroll for more.</p>
-    <div style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(24px,5vw,56px) 8px">
-      <div style="flex:0 0 auto;scroll-snap-align:start;width:300px">
+    <div class="ndc-scroll-wrap" style="position:relative">
+      <div class="ndc-scroll-row" data-ndc-scroll style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:0 clamp(24px,5vw,56px) 8px">
+        <div style="flex:0 0 auto;scroll-snap-align:start;width:300px">
         <img src="images/bf032b50001dd90e8fa4a8804db96b52.jpg" alt="After photo" style="width:300px;height:220px;object-fit:cover;border-radius:4px;display:block">
       </div>
       <div style="flex:0 0 auto;scroll-snap-align:start;width:300px">
@@ -97,6 +108,9 @@
       <div style="flex:0 0 auto;scroll-snap-align:start;width:300px">
         <img src="images/4bf2f169808ef7fe09146a7c8d604a0b.jpg" alt="After photo" style="width:300px;height:220px;object-fit:cover;border-radius:4px;display:block">
       </div>
+      </div>
+      <div class="ndc-scroll-fade" aria-hidden="true"></div>
+      <button class="ndc-scroll-arrow" type="button" data-ndc-arrow aria-label="Scroll right for more photos">&#8250;</button>
     </div>
   </section>
 
@@ -108,6 +122,50 @@
   </footer>
 
 </div>
+<script>
+(function() {
+  var afterEls = document.querySelectorAll('[data-ndc-after]');
+  function updateFade() {
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var fadeStart = vh * 0.75;
+    var fadeEnd = vh * 0.15;
+    afterEls.forEach(function(el) {
+      var rect = el.getBoundingClientRect();
+      var t;
+      if (rect.bottom >= fadeStart) { t = 1; }
+      else if (rect.bottom <= fadeEnd) { t = 0; }
+      else { t = (rect.bottom - fadeEnd) / (fadeStart - fadeEnd); }
+      el.style.opacity = t;
+      el.style.transform = 'translateY(' + ((1 - t) * -16) + 'px)';
+    });
+  }
+  window.addEventListener('scroll', updateFade, {passive: true});
+  window.addEventListener('resize', updateFade);
+  updateFade();
 
+  var rows = document.querySelectorAll('[data-ndc-scroll]');
+  rows.forEach(function(row) {
+    var wrap = row.closest('.ndc-scroll-wrap');
+    if (!wrap) return;
+    var arrow = wrap.querySelector('[data-ndc-arrow]');
+    var fade = wrap.querySelector('.ndc-scroll-fade');
+    function refresh() {
+      var hasOverflow = row.scrollWidth > row.clientWidth + 4;
+      var atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+      var show = hasOverflow && !atEnd;
+      if (arrow) arrow.classList.toggle('is-visible', show);
+      if (fade) fade.style.opacity = show ? '1' : '0';
+    }
+    if (arrow) {
+      arrow.addEventListener('click', function() {
+        row.scrollBy({left: Math.round(row.clientWidth * 0.85), behavior: 'smooth'});
+      });
+    }
+    row.addEventListener('scroll', refresh, {passive: true});
+    window.addEventListener('resize', refresh);
+    refresh();
+  });
+})();
+</script>
 </body>
 </html>
