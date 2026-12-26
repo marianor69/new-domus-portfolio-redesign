@@ -127,9 +127,17 @@
       // (no special-casing for the edges) picks the right card everywhere.
       var rowRect = row.getBoundingClientRect();
       var rowCenter = rowRect.left + rowRect.width / 2;
+      // Measure "center" using one shared, non-zoomed card width rather than
+      // each card's own live width. The active card's box is mid-transition
+      // (growing/shrinking) while this runs; if its own expanding width fed
+      // back into its measured center, that shift could occasionally make a
+      // neighbor look closer for a frame, flipping the zoom back and forth
+      // while it animates. A stable reference width removes that feedback.
+      var sampleCard = cards.filter(function(c) { return c !== activeCard; })[0] || cards[0];
+      var baseWidth = sampleCard.getBoundingClientRect().width;
       var distances = cards.map(function(card) {
         var r = card.getBoundingClientRect();
-        return Math.abs((r.left + r.width / 2) - rowCenter);
+        return Math.abs((r.left + baseWidth / 2) - rowCenter);
       });
       var bestIndex = 0;
       cards.forEach(function(card, i) { if (distances[i] < distances[bestIndex]) bestIndex = i; });
@@ -183,12 +191,16 @@
     }
     if (arrow) {
       arrow.addEventListener('click', function() {
-        row.scrollBy({left: Math.round(row.clientWidth * 0.85), behavior: 'smooth'});
+        var i = activeCard ? cards.indexOf(activeCard) : -1;
+        var next = cards[Math.min(cards.length - 1, i + 1)];
+        next.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
       });
     }
     if (arrowLeft) {
       arrowLeft.addEventListener('click', function() {
-        row.scrollBy({left: -Math.round(row.clientWidth * 0.85), behavior: 'smooth'});
+        var i = activeCard ? cards.indexOf(activeCard) : cards.length;
+        var prev = cards[Math.max(0, i - 1)];
+        prev.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
       });
     }
     cards.forEach(function(card) {
