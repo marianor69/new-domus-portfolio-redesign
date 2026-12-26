@@ -17,6 +17,7 @@
   .ndc-scroll-row::-webkit-scrollbar{display:none}
   .ndc-scroll-fade{position:absolute;top:0;right:0;bottom:8px;width:88px;background:linear-gradient(to right, rgba(247,245,241,0), #f7f5f1 70%);pointer-events:none;opacity:0;transition:opacity .25s ease}
   .ndc-scroll-arrow{position:absolute;top:50%;right:24px;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(35,35,32,0.75);color:#ffffff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px;line-height:1;box-shadow:0 4px 14px rgba(35,35,32,0.28);transition:opacity .25s ease,background .2s ease;opacity:0;z-index:2}
+  .ndc-scroll-arrow--left{left:24px;right:auto}
   .ndc-scroll-arrow:hover{background:#b4583a}
   .ndc-scroll-arrow.is-visible{opacity:1}
 </style>
@@ -88,6 +89,7 @@
         <div class="ndc-spacer" aria-hidden="true" style="flex:0 0 auto;width:calc((100% - clamp(300px,38vw,460px))/2)"></div>
       </div>
       <div class="ndc-scroll-fade" aria-hidden="true"></div>
+      <button class="ndc-scroll-arrow ndc-scroll-arrow--left" type="button" data-ndc-arrow-left aria-label="Scroll left for more photos">&#8249;</button>
       <button class="ndc-scroll-arrow" type="button" data-ndc-arrow aria-label="Scroll right for more photos">&#8250;</button>
     </div>
   </section>
@@ -107,24 +109,38 @@
     var wrap = row.closest('.ndc-scroll-wrap');
     if (!wrap) return;
     var arrow = wrap.querySelector('[data-ndc-arrow]');
+    var arrowLeft = wrap.querySelector('[data-ndc-arrow-left]');
     var fade = wrap.querySelector('.ndc-scroll-fade');
     var cards = Array.prototype.slice.call(row.querySelectorAll('.ndc-card'));
     var zoomScale = parseFloat(row.getAttribute('data-ndc-zoom')) || 1.08;
     var zoomMode = row.getAttribute('data-ndc-zoom-mode') || 'crop';
+    var activeCard = null;
+    // A new card must be closer to center than the current one by this many
+    // pixels before it takes over. Without this, two cards near the crossover
+    // point (where their distances to center are almost equal) can repeatedly
+    // swap places on consecutive scroll ticks, flickering as each one grows
+    // and shrinks back and forth.
+    var ZOOM_HYSTERESIS = 24;
     function updateZoom() {
       // Leading/trailing spacers reserve enough scroll room for the first and
       // last photo to reach the row's true center, so a single distance check
       // (no special-casing for the edges) picks the right card everywhere.
       var rowRect = row.getBoundingClientRect();
       var rowCenter = rowRect.left + rowRect.width / 2;
-      var closest = null;
-      var closestDist = Infinity;
-      cards.forEach(function(card) {
+      var distances = cards.map(function(card) {
         var r = card.getBoundingClientRect();
-        var center = r.left + r.width / 2;
-        var dist = Math.abs(center - rowCenter);
-        if (dist < closestDist) { closestDist = dist; closest = card; }
+        return Math.abs((r.left + r.width / 2) - rowCenter);
       });
+      var bestIndex = 0;
+      cards.forEach(function(card, i) { if (distances[i] < distances[bestIndex]) bestIndex = i; });
+      var activeIndex = activeCard ? cards.indexOf(activeCard) : -1;
+      var closest;
+      if (activeIndex === -1 || distances[activeIndex] - distances[bestIndex] > ZOOM_HYSTERESIS) {
+        closest = cards[bestIndex];
+      } else {
+        closest = activeCard;
+      }
+      activeCard = closest;
       cards.forEach(function(card) {
         if (zoomMode === 'frame') {
           var baseW = card.getAttribute('data-base-w');
@@ -146,17 +162,33 @@
       });
       return closest;
     }
+    var refreshQueued = false;
     function refresh() {
+      refreshQueued = false;
       var hasOverflow = row.scrollWidth > row.clientWidth + 4;
       var closest = updateZoom();
+      var atStart = closest === cards[0];
       var atEnd = closest === cards[cards.length - 1];
-      var show = hasOverflow && !atEnd;
-      if (arrow) arrow.classList.toggle('is-visible', show);
-      if (fade) fade.style.opacity = show ? '1' : '0';
+      if (arrow) arrow.classList.toggle('is-visible', hasOverflow && !atEnd);
+      if (arrowLeft) arrowLeft.classList.toggle('is-visible', hasOverflow && !atStart);
+      if (fade) fade.style.opacity = (hasOverflow && !atEnd) ? '1' : '0';
+    }
+    function scheduleRefresh() {
+      // Scroll fires far more often than the browser repaints; doing the
+      // distance math once per animation frame (instead of once per event)
+      // keeps the zoom from flickering during a fast or momentum scroll.
+      if (refreshQueued) return;
+      refreshQueued = true;
+      requestAnimationFrame(refresh);
     }
     if (arrow) {
       arrow.addEventListener('click', function() {
         row.scrollBy({left: Math.round(row.clientWidth * 0.85), behavior: 'smooth'});
+      });
+    }
+    if (arrowLeft) {
+      arrowLeft.addEventListener('click', function() {
+        row.scrollBy({left: -Math.round(row.clientWidth * 0.85), behavior: 'smooth'});
       });
     }
     cards.forEach(function(card) {
@@ -164,8 +196,8 @@
         card.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
       });
     });
-    row.addEventListener('scroll', refresh, {passive: true});
-    window.addEventListener('resize', refresh);
+    row.addEventListener('scroll', scheduleRefresh, {passive: true});
+    window.addEventListener('resize', scheduleRefresh);
     refresh();
   });
 })();
