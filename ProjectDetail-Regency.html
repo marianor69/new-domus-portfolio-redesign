@@ -16,6 +16,7 @@
   .ndc-scroll-row{scrollbar-width:none}
   .ndc-scroll-row::-webkit-scrollbar{display:none}
   .ndc-scroll-fade{position:absolute;top:0;right:0;bottom:8px;width:88px;background:linear-gradient(to right, rgba(247,245,241,0), #f7f5f1 70%);pointer-events:none;opacity:0;transition:opacity .25s ease}
+  .ndc-scroll-fade--left{right:auto;left:0;background:linear-gradient(to left, rgba(247,245,241,0), #f7f5f1 70%)}
   .ndc-scroll-arrow{position:absolute;top:50%;right:24px;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(35,35,32,0.75);color:#ffffff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px;line-height:1;box-shadow:0 4px 14px rgba(35,35,32,0.28);transition:opacity .25s ease,background .2s ease;opacity:0;z-index:2}
   .ndc-scroll-arrow--left{left:24px;right:auto}
   .ndc-scroll-arrow:hover{background:#b4583a}
@@ -54,18 +55,19 @@
     </div>
     <div class="ndc-scroll-wrap" style="position:relative;margin-bottom:28px">
       <div class="ndc-scroll-row" data-ndc-scroll data-ndc-zoom="1.08" data-ndc-zoom-mode="crop" style="display:flex;align-items:center;gap:16px;overflow-x:auto;scroll-behavior:smooth;padding:0 clamp(24px,5vw,56px) 8px">
-        <div class="ndc-spacer" aria-hidden="true" style="flex:0 0 auto;width:calc((100% - clamp(230px,29vw,350px))/2)"></div>
-        <div class="ndc-card" data-base-w="clamp(230px,29vw,350px)" data-base-h="clamp(170px,21vw,256px)" style="flex:0 0 auto;width:clamp(230px,29vw,350px);height:clamp(170px,21vw,256px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1)">
+        <div class="ndc-spacer" aria-hidden="true" style="flex:0 0 auto;width:calc((100% - clamp(230px,29vw,350px))/2 - 16px)"></div>
+        <div class="ndc-card" data-base-w="clamp(230px,29vw,350px)" data-base-h="clamp(170px,21vw,256px)" style="flex:0 0 auto;width:clamp(230px,29vw,350px);height:clamp(170px,21vw,256px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
         <img src="images/fcb60e3ccfcec217e36dc6ca170270e0.jpg" alt="Before photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
-      <div class="ndc-card" data-base-w="clamp(230px,29vw,350px)" data-base-h="clamp(170px,21vw,256px)" style="flex:0 0 auto;width:clamp(230px,29vw,350px);height:clamp(170px,21vw,256px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1)">
+      <div class="ndc-card" data-base-w="clamp(230px,29vw,350px)" data-base-h="clamp(170px,21vw,256px)" style="flex:0 0 auto;width:clamp(230px,29vw,350px);height:clamp(170px,21vw,256px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
         <img src="images/6c39c0240ebde539b61cc8d530d6be7c.jpg" alt="Before photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
-      <div class="ndc-card" data-base-w="clamp(230px,29vw,350px)" data-base-h="clamp(170px,21vw,256px)" style="flex:0 0 auto;width:clamp(230px,29vw,350px);height:clamp(170px,21vw,256px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1)">
+      <div class="ndc-card" data-base-w="clamp(230px,29vw,350px)" data-base-h="clamp(170px,21vw,256px)" style="flex:0 0 auto;width:clamp(230px,29vw,350px);height:clamp(170px,21vw,256px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
         <img src="images/fbbbb9b5d106bd2f853e8a8fd1207462.jpg" alt="Before photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
-        <div class="ndc-spacer" aria-hidden="true" style="flex:0 0 auto;width:calc((100% - clamp(230px,29vw,350px))/2)"></div>
+        <div class="ndc-spacer" aria-hidden="true" style="flex:0 0 auto;width:calc((100% - clamp(230px,29vw,350px))/2 - 16px)"></div>
       </div>
+      <div class="ndc-scroll-fade ndc-scroll-fade--left" aria-hidden="true"></div>
       <div class="ndc-scroll-fade" aria-hidden="true"></div>
       <button class="ndc-scroll-arrow ndc-scroll-arrow--left" type="button" data-ndc-arrow-left aria-label="Scroll left for more photos">&#8249;</button>
       <button class="ndc-scroll-arrow" type="button" data-ndc-arrow aria-label="Scroll right for more photos">&#8250;</button>
@@ -78,27 +80,28 @@
     <p style="margin:0 0 20px;padding:0 clamp(24px,5vw,56px);font-size:14px;color:#6b6a63;max-width:640px">Scroll for more.</p>
     <div class="ndc-scroll-wrap" style="position:relative">
       <div class="ndc-scroll-row" data-ndc-scroll data-ndc-zoom="1.25" data-ndc-zoom-mode="frame" style="display:flex;align-items:center;gap:16px;overflow-x:auto;scroll-behavior:smooth;padding:0 clamp(24px,5vw,56px) 8px;height:calc(clamp(220px,28vw,340px) * 1.25);">
-        <div class="ndc-spacer" aria-hidden="true" style="flex:0 0 auto;width:calc((100% - clamp(300px,38vw,460px))/2)"></div>
-        <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1)">
+        <div class="ndc-spacer" aria-hidden="true" style="flex:0 0 auto;width:calc((100% - clamp(300px,38vw,460px))/2 - 16px)"></div>
+        <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
         <img src="images/e55e332203ce639653d6baf5c88c1cbf.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
-      <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1)">
+      <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
         <img src="images/5efa9aa924feb03b97dbb364b24fc425.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
-      <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1)">
+      <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
         <img src="images/8673e1ea252af2dc9e35994f06cf57a9.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
-      <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1)">
+      <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
         <img src="images/6f813e69ef7f65511e8ea208f0a77a5e.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
-      <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1)">
+      <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
         <img src="images/1ddf137247fa6b4056bcd249ec7db923.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
-      <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1)">
+      <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
         <img src="images/71df5068e14b195fdf1b3067de4303ba.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
-        <div class="ndc-spacer" aria-hidden="true" style="flex:0 0 auto;width:calc((100% - clamp(300px,38vw,460px))/2)"></div>
+        <div class="ndc-spacer" aria-hidden="true" style="flex:0 0 auto;width:calc((100% - clamp(300px,38vw,460px))/2 - 16px)"></div>
       </div>
+      <div class="ndc-scroll-fade ndc-scroll-fade--left" aria-hidden="true"></div>
       <div class="ndc-scroll-fade" aria-hidden="true"></div>
       <button class="ndc-scroll-arrow ndc-scroll-arrow--left" type="button" data-ndc-arrow-left aria-label="Scroll left for more photos">&#8249;</button>
       <button class="ndc-scroll-arrow" type="button" data-ndc-arrow aria-label="Scroll right for more photos">&#8250;</button>
@@ -121,7 +124,8 @@
     if (!wrap) return;
     var arrow = wrap.querySelector('[data-ndc-arrow]');
     var arrowLeft = wrap.querySelector('[data-ndc-arrow-left]');
-    var fade = wrap.querySelector('.ndc-scroll-fade');
+    var fade = wrap.querySelector('.ndc-scroll-fade:not(.ndc-scroll-fade--left)');
+    var fadeLeft = wrap.querySelector('.ndc-scroll-fade--left');
     var cards = Array.prototype.slice.call(row.querySelectorAll('.ndc-card'));
     var zoomScale = parseFloat(row.getAttribute('data-ndc-zoom')) || 1.08;
     var zoomMode = row.getAttribute('data-ndc-zoom-mode') || 'crop';
@@ -138,17 +142,12 @@
       // (no special-casing for the edges) picks the right card everywhere.
       var rowRect = row.getBoundingClientRect();
       var rowCenter = rowRect.left + rowRect.width / 2;
-      // Measure "center" using one shared, non-zoomed card width rather than
-      // each card's own live width. The active card's box is mid-transition
-      // (growing/shrinking) while this runs; if its own expanding width fed
-      // back into its measured center, that shift could occasionally make a
-      // neighbor look closer for a frame, flipping the zoom back and forth
-      // while it animates. A stable reference width removes that feedback.
-      var sampleCard = cards.filter(function(c) { return c !== activeCard; })[0] || cards[0];
-      var baseWidth = sampleCard.getBoundingClientRect().width;
+      // Each card's own live box is a reliable "center" reference here: the
+      // growing card is nudged back by updateZoom's translateX compensation
+      // below, so its rendered center stays put while it grows (see there).
       var distances = cards.map(function(card) {
         var r = card.getBoundingClientRect();
-        return Math.abs((r.left + baseWidth / 2) - rowCenter);
+        return Math.abs((r.left + r.width / 2) - rowCenter);
       });
       var bestIndex = 0;
       cards.forEach(function(card, i) { if (distances[i] < distances[bestIndex]) bestIndex = i; });
@@ -160,18 +159,31 @@
         closest = activeCard;
       }
       activeCard = closest;
+      // A non-growing card's live width is our stable reference for "how much
+      // bigger will the growing card get", used just below.
+      var sampleCard = cards.filter(function(c) { return c !== closest; })[0] || closest;
+      var baseWidthPx = sampleCard.getBoundingClientRect().width;
       cards.forEach(function(card) {
         if (zoomMode === 'frame') {
           var baseW = card.getAttribute('data-base-w');
           var baseH = card.getAttribute('data-base-h');
           if (card === closest) {
+            var grownWidthPx = baseWidthPx * zoomScale;
             card.style.width = 'calc(' + baseW + ' * ' + zoomScale + ')';
             card.style.height = 'calc(' + baseH + ' * ' + zoomScale + ')';
             card.style.zIndex = '2';
+            // The row's flex layout anchors a card's left edge in place, so
+            // growing its width only extends it rightward — on a narrow
+            // (mobile) screen this visibly shoves the photo off-center and
+            // can push it past the edge of the viewport. Shifting the box
+            // left by half of what it grew keeps it centered on the same
+            // spot it started from instead of blooming lopsided.
+            card.style.transform = 'translateX(' + (-(grownWidthPx - baseWidthPx) / 2) + 'px)';
           } else {
             card.style.width = baseW;
             card.style.height = baseH;
             card.style.zIndex = '';
+            card.style.transform = '';
           }
         } else {
           var img = card.querySelector('img');
@@ -180,6 +192,43 @@
         }
       });
       return closest;
+    }
+    // Shrinks a card back to its resting size immediately (no waiting for a
+    // scroll event to trigger updateZoom). Used right before scrollIntoView,
+    // below: scrollIntoView computes its target from the CURRENT layout, so
+    // if the previously-zoomed card were still holding its larger width at
+    // that moment, the browser would scroll to where the next card sits
+    // *before* that card shrinks back — then, once it does shrink a moment
+    // later, everything shifts left under the (already-finished) scroll,
+    // landing off-center. Resetting first keeps the layout settled before
+    // the scroll target is computed.
+    function resetCard(card) {
+      if (!card) return;
+      if (zoomMode === 'frame') {
+        // A CSS transition takes zero time to even start: reading layout
+        // right after setting the new width/height still reports the OLD
+        // size, since no time has passed for the transition to progress.
+        // Suspending the transition for this one reset makes it apply
+        // instantly, so the layout scrollIntoView reads next is already
+        // settled rather than mid-animation.
+        var prevTransition = card.style.transition;
+        card.style.transition = 'none';
+        card.style.width = card.getAttribute('data-base-w');
+        card.style.height = card.getAttribute('data-base-h');
+        card.style.zIndex = '';
+        card.style.transform = '';
+        card.getBoundingClientRect();
+        card.style.transition = prevTransition;
+      } else {
+        var img = card.querySelector('img');
+        if (img) {
+          var prevImgTransition = img.style.transition;
+          img.style.transition = 'none';
+          img.style.transform = 'scale(1)';
+          img.getBoundingClientRect();
+          img.style.transition = prevImgTransition;
+        }
+      }
     }
     var refreshQueued = false;
     function refresh() {
@@ -191,6 +240,7 @@
       if (arrow) arrow.classList.toggle('is-visible', hasOverflow && !atEnd);
       if (arrowLeft) arrowLeft.classList.toggle('is-visible', hasOverflow && !atStart);
       if (fade) fade.style.opacity = (hasOverflow && !atEnd) ? '1' : '0';
+      if (fadeLeft) fadeLeft.style.opacity = (hasOverflow && !atStart) ? '1' : '0';
     }
     function scheduleRefresh() {
       // Scroll fires far more often than the browser repaints; doing the
@@ -204,6 +254,8 @@
       arrow.addEventListener('click', function() {
         var i = activeCard ? cards.indexOf(activeCard) : -1;
         var next = cards[Math.min(cards.length - 1, i + 1)];
+        resetCard(activeCard);
+        activeCard = null;
         next.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
       });
     }
@@ -211,11 +263,15 @@
       arrowLeft.addEventListener('click', function() {
         var i = activeCard ? cards.indexOf(activeCard) : cards.length;
         var prev = cards[Math.max(0, i - 1)];
+        resetCard(activeCard);
+        activeCard = null;
         prev.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
       });
     }
     cards.forEach(function(card) {
       card.addEventListener('click', function() {
+        resetCard(activeCard);
+        activeCard = null;
         card.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
       });
     });
