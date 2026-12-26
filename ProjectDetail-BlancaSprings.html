@@ -202,33 +202,29 @@
     // later, everything shifts left under the (already-finished) scroll,
     // landing off-center. Resetting first keeps the layout settled before
     // the scroll target is computed.
-    function resetCard(card) {
-      if (!card) return;
-      if (zoomMode === 'frame') {
-        // A CSS transition takes zero time to even start: reading layout
-        // right after setting the new width/height still reports the OLD
-        // size, since no time has passed for the transition to progress.
-        // Suspending the transition for this one reset makes it apply
-        // instantly, so the layout scrollIntoView reads next is already
-        // settled rather than mid-animation.
-        var prevTransition = card.style.transition;
-        card.style.transition = 'none';
-        card.style.width = card.getAttribute('data-base-w');
-        card.style.height = card.getAttribute('data-base-h');
-        card.style.zIndex = '';
-        card.style.transform = '';
-        card.getBoundingClientRect();
-        card.style.transition = prevTransition;
-      } else {
-        var img = card.querySelector('img');
-        if (img) {
-          var prevImgTransition = img.style.transition;
-          img.style.transition = 'none';
-          img.style.transform = 'scale(1)';
-          img.getBoundingClientRect();
-          img.style.transition = prevImgTransition;
-        }
+    // Scrolls to a card by index math instead of scrollIntoView. In
+    // frame mode, scrollIntoView would read the CURRENT layout — but
+    // while the previously-active card is still at its zoomed width,
+    // that layout is temporary: every later card sits further right
+    // than its resting position. Snapping the old card back to size
+    // first (an earlier version of this fix) avoided that stale read,
+    // but doing it instantly produced its own visible jump. Since every
+    // card is the same width and gap, the scroll distance from card 0
+    // to card N is always exactly N card-widths (plus gaps) — fixed,
+    // uniform, and unaffected by whichever card happens to be zoomed
+    // right now — so we can compute it directly and skip touching any
+    // card's style before scrolling.
+    function scrollToCard(target) {
+      if (zoomMode !== 'frame') {
+        target.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
+        return;
       }
+      var idx = cards.indexOf(target);
+      var sample = cards.filter(function(c) { return c !== activeCard; })[0] || target;
+      var baseWidthPx = sample.getBoundingClientRect().width;
+      var cs = getComputedStyle(row);
+      var gapPx = parseFloat(cs.columnGap) || parseFloat(cs.gap) || 0;
+      row.scrollTo({left: idx * (baseWidthPx + gapPx), behavior: 'smooth'});
     }
     var refreshQueued = false;
     function refresh() {
@@ -254,25 +250,19 @@
       arrow.addEventListener('click', function() {
         var i = activeCard ? cards.indexOf(activeCard) : -1;
         var next = cards[Math.min(cards.length - 1, i + 1)];
-        resetCard(activeCard);
-        activeCard = null;
-        next.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
+        scrollToCard(next);
       });
     }
     if (arrowLeft) {
       arrowLeft.addEventListener('click', function() {
         var i = activeCard ? cards.indexOf(activeCard) : cards.length;
         var prev = cards[Math.max(0, i - 1)];
-        resetCard(activeCard);
-        activeCard = null;
-        prev.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
+        scrollToCard(prev);
       });
     }
     cards.forEach(function(card) {
       card.addEventListener('click', function() {
-        resetCard(activeCard);
-        activeCard = null;
-        card.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
+        scrollToCard(card);
       });
     });
     row.addEventListener('scroll', scheduleRefresh, {passive: true});
