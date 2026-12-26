@@ -118,15 +118,24 @@
     var zoomScale = parseFloat(row.getAttribute('data-ndc-zoom')) || 1.08;
     var zoomMode = row.getAttribute('data-ndc-zoom-mode') || 'crop';
     function updateZoom() {
-      var rowRect = row.getBoundingClientRect();
-      var rowCenter = rowRect.left + rowRect.width / 2;
-      var closest = null, closestDist = Infinity;
-      cards.forEach(function(card) {
-        var r = card.getBoundingClientRect();
-        var center = r.left + r.width / 2;
-        var dist = Math.abs(center - rowCenter);
-        if (dist < closestDist) { closestDist = dist; closest = card; }
-      });
+      var closest = null;
+      var atStart = row.scrollLeft <= 1;
+      var atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+      if (atStart) {
+        closest = cards[0];
+      } else if (atEnd) {
+        closest = cards[cards.length - 1];
+      } else {
+        var rowRect = row.getBoundingClientRect();
+        var rowCenter = rowRect.left + rowRect.width / 2;
+        var closestDist = Infinity;
+        cards.forEach(function(card) {
+          var r = card.getBoundingClientRect();
+          var center = r.left + r.width / 2;
+          var dist = Math.abs(center - rowCenter);
+          if (dist < closestDist) { closestDist = dist; closest = card; }
+        });
+      }
       cards.forEach(function(card) {
         if (zoomMode === 'frame') {
           var baseW = card.getAttribute('data-base-w');
