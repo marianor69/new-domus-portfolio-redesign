@@ -21,6 +21,16 @@
   .ndc-scroll-arrow--left{left:24px;right:auto}
   .ndc-scroll-arrow:hover{background:#b4583a}
   .ndc-scroll-arrow.is-visible{opacity:1}
+  @media (max-width:768px){
+    .ndc-scroll-wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:16px;row-gap:12px;padding-bottom:4px}
+    .ndc-scroll-row{flex:0 0 100%;width:100%}
+    .ndc-scroll-fade{bottom:64px}
+    .ndc-scroll-arrow{position:static;top:auto;right:auto;left:auto;transform:none;width:48px;height:48px;background:#f7f5f1;color:#232320;border:1px solid #e4e0d8;box-shadow:none;opacity:.4;pointer-events:none}
+    .ndc-scroll-arrow--left{left:auto;order:2}
+    .ndc-scroll-arrow:not(.ndc-scroll-arrow--left){order:3}
+    .ndc-scroll-arrow.is-visible{opacity:1;pointer-events:auto}
+    .ndc-scroll-arrow:hover,.ndc-scroll-arrow:active{background:#232320;color:#f7f5f1;border-color:#232320}
+  }
 </style>
 </head>
 <body>
@@ -43,7 +53,7 @@
   </section>
 
   <section style="max-width:1200px;margin:0 auto;padding:0 clamp(24px,5vw,56px) clamp(40px,6vw,56px)">
-    <img src="images/befa4cb34f2df96c7167cc3bfb15a197.jpg" alt="Finished exterior in Houston, TX" style="width:100%;height:clamp(320px,42vw,560px);object-fit:cover;border-radius:4px;display:block">
+    <img src="images/1dd29d60c8fa05ed373cbca7f4a47f6f.jpg" alt="Finished exterior in Houston, TX" style="width:100%;height:clamp(320px,42vw,560px);object-fit:cover;border-radius:4px;display:block">
   </section>
 
   <section style="max-width:1200px;margin:0 auto;padding:clamp(24px,4vw,32px) 0 clamp(40px,5vw,56px);border-top:1px solid #e4e0d8">
@@ -56,17 +66,17 @@
     <div class="ndc-scroll-wrap" style="position:relative;margin-bottom:28px">
       <div class="ndc-scroll-row" data-ndc-scroll data-ndc-zoom="1.08" data-ndc-zoom-mode="crop" style="display:flex;align-items:center;gap:16px;overflow-x:auto;scroll-behavior:smooth;padding:0 clamp(24px,5vw,56px) 8px">
         <div class="ndc-spacer" aria-hidden="true" style="flex:0 0 auto;width:calc((100% - clamp(230px,29vw,350px))/2 - 16px)"></div>
-        <div class="ndc-card" data-base-w="clamp(230px,29vw,350px)" data-base-h="clamp(170px,21vw,256px)" style="flex:0 0 auto;width:clamp(230px,29vw,350px);height:clamp(170px,21vw,256px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
-        <img src="images/a932bd9952a1acb0be0e598340c0f0a6.jpg" alt="Before photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
+      <div class="ndc-card" data-base-w="clamp(230px,29vw,350px)" data-base-h="clamp(170px,21vw,256px)" style="flex:0 0 auto;width:clamp(230px,29vw,350px);height:clamp(170px,21vw,256px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
+        <img src="images/886335655e45d200cbd536655479c2c9.jpg" alt="Before photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
       <div class="ndc-card" data-base-w="clamp(230px,29vw,350px)" data-base-h="clamp(170px,21vw,256px)" style="flex:0 0 auto;width:clamp(230px,29vw,350px);height:clamp(170px,21vw,256px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
-        <img src="images/8467db81780a24469d2433c33f065c9b.jpg" alt="Before photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
+        <img src="images/74d7f297daf4d76128d88b32356dee9d.jpg" alt="Before photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
       <div class="ndc-card" data-base-w="clamp(230px,29vw,350px)" data-base-h="clamp(170px,21vw,256px)" style="flex:0 0 auto;width:clamp(230px,29vw,350px);height:clamp(170px,21vw,256px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
-        <img src="images/2e48d49ef057a6985db96a3804a0180d.jpg" alt="Before photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
+        <img src="images/92d89739bd56a6a12121abcce66ac33a.jpg" alt="Before photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
       <div class="ndc-card" data-base-w="clamp(230px,29vw,350px)" data-base-h="clamp(170px,21vw,256px)" style="flex:0 0 auto;width:clamp(230px,29vw,350px);height:clamp(170px,21vw,256px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
-        <img src="images/6ea7a85aafd2f016cba9e9d470623203.jpg" alt="Before photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
+        <img src="images/7ad7c39f564f38e563d734931137bfac.jpg" alt="Before photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
         <div class="ndc-spacer" aria-hidden="true" style="flex:0 0 auto;width:calc((100% - clamp(230px,29vw,350px))/2 - 16px)"></div>
       </div>
@@ -84,26 +94,17 @@
     <div class="ndc-scroll-wrap" style="position:relative">
       <div class="ndc-scroll-row" data-ndc-scroll data-ndc-zoom="1.25" data-ndc-zoom-mode="frame" style="display:flex;align-items:center;gap:16px;overflow-x:auto;scroll-behavior:smooth;padding:0 clamp(24px,5vw,56px) 8px;height:calc(clamp(220px,28vw,340px) * 1.25);">
         <div class="ndc-spacer" aria-hidden="true" style="flex:0 0 auto;width:calc((100% - clamp(300px,38vw,460px))/2 - 16px)"></div>
-        <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
-        <img src="images/befa4cb34f2df96c7167cc3bfb15a197.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
+      <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
+        <img src="images/1dd29d60c8fa05ed373cbca7f4a47f6f.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
       <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
-        <img src="images/2550cc59a7b8873f5069a0347b2b8e78.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
+        <img src="images/a3867e0578c19c16296384737f6caced.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
       <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
-        <img src="images/aba361fd8d381d3645582f30a62423ec.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
+        <img src="images/716abcd562801b219b844a88e2cfd135.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
       <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
-        <img src="images/663fc0435f607094ec73404cb1c9dd43.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
-      </div>
-      <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
-        <img src="images/2d09fa2ba24a131e7a0f612c9a8849e5.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
-      </div>
-      <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
-        <img src="images/dee412841b121cc74fd5178f17af7d91.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
-      </div>
-      <div class="ndc-card" data-base-w="clamp(300px,38vw,460px)" data-base-h="clamp(220px,28vw,340px)" style="flex:0 0 auto;width:clamp(300px,38vw,460px);height:clamp(220px,28vw,340px);overflow:hidden;border-radius:4px;cursor:pointer;transition:width .5s cubic-bezier(0.22,1,0.36,1),height .5s cubic-bezier(0.22,1,0.36,1),transform .5s cubic-bezier(0.22,1,0.36,1)">
-        <img src="images/79c9842dcbb49cae6ef1ec07b5ce6f19.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
+        <img src="images/5aa4f158e9b479075b954ec780bd45ea.jpg" alt="After photo" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .5s cubic-bezier(0.22,1,0.36,1);transform-origin:center center">
       </div>
         <div class="ndc-spacer" aria-hidden="true" style="flex:0 0 auto;width:calc((100% - clamp(300px,38vw,460px))/2 - 16px)"></div>
       </div>
