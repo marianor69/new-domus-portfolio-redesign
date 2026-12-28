@@ -21,6 +21,16 @@
   .ndc-scroll-arrow--left{left:24px;right:auto}
   .ndc-scroll-arrow:hover{background:#b4583a}
   .ndc-scroll-arrow.is-visible{opacity:1}
+  @media (max-width:768px){
+    .ndc-scroll-wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:16px;row-gap:12px;padding-bottom:4px}
+    .ndc-scroll-row{flex:0 0 100%;width:100%}
+    .ndc-scroll-fade{bottom:64px}
+    .ndc-scroll-arrow{position:static;top:auto;right:auto;left:auto;transform:none;width:48px;height:48px;background:#f7f5f1;color:#232320;border:1px solid #e4e0d8;box-shadow:none;opacity:.4;pointer-events:none}
+    .ndc-scroll-arrow--left{left:auto;order:2}
+    .ndc-scroll-arrow:not(.ndc-scroll-arrow--left){order:3}
+    .ndc-scroll-arrow.is-visible{opacity:1;pointer-events:auto}
+    .ndc-scroll-arrow:hover,.ndc-scroll-arrow:active{background:#232320;color:#f7f5f1;border-color:#232320}
+  }
 </style>
 </head>
 <body>
